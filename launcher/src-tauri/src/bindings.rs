@@ -647,7 +647,7 @@ mod tests {
 
         // Reset restores default keys but keeps the switch, even when the rest
         // of the file is broken.
-        fs::write(&path, "Enabled = off\nNotAnAction = W\n").unwrap();
+        fs::write(&path, "Enabled = off\nA = NotAKey\n").unwrap();
         assert!(load(&path).is_err());
         let reset_payload = reset(&path).unwrap();
         assert!(!reset_payload.bindings.enabled);
