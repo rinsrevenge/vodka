@@ -2969,7 +2969,8 @@ mod backbuffer_budget_tests {
         // The output's two buffers and the UI plane's two at 3840x2400 (30x19 tiles of 64 KiB).
         assert_eq!(backbuffer_budget_for(2560, 1600), Some(0x0680_0000));
         assert_eq!(backbuffer_budget_for(1920, 1200), Some(0x05A0_0000));
-        assert_eq!(backbuffer_budget_for(3840, 2400), Some(0x0900_0000));
+        // A 3840x2400 output lays its UI out 1% larger (VI-Ultrawide v0.1.11): a 3878x2424 plane, 31x19 tiles.
+        assert_eq!(backbuffer_budget_for(3840, 2400), Some(0x0920_0000));
     }
 
     #[test]

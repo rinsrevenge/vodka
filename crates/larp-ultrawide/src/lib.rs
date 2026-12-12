@@ -5,7 +5,8 @@
 //! `options`, `patches`, `tiles` and `window` are its code, unchanged apart
 //! from where `uw-options.ini` lives ([`sys::dll_dir`] now returns the folder
 //! given to [`start`]) and the patcher skipping `vodka.exe`'s own image, and [`start_at`] taking VODKA's Resolution option. Its `dxgi.dll` proxy, Wine check and test pad are left
-//! out. Thanks to outcome for the mod.
+//! out. v0.1.11's pause map cursor ring fix (`hud_k` at 4K proportions off
+//! 16:9, commit b97f616) is ported. Thanks to outcome for the mod.
 //!
 //! [`start`] reads (or creates) `uw-options.ini` in the given folder and
 //! starts the in-memory patcher, which waits for the title image to be mapped.
@@ -95,7 +96,8 @@ pub fn settle() -> bool {
 
 /// The size the UI is laid out at for a `res` output with the default
 /// `hud_scale` (4K proportions: at least 3840x2160 in both directions, so
-/// 3840x2400 at 16:10), which the Series S UI plane's target is sized to:
+/// 3840x2400 at 2560x1600; 1% larger at a size already at 4K proportions
+/// that is not 16:9, 3878x2424 at 3840x2400), which the Series S UI plane's target is sized to:
 /// VODKA's back-buffer budget for a [`start_at`] `hosted` run makes room for it.
 pub fn ui_size(res: (u32, u32)) -> (u32, u32) {
     let o = options::Options {
